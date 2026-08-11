@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API = import.meta.env.VITE_API_URL || "";
+
 export default function App() {
   const [habits, setHabits] = useState([]);
   const [newHabit, setNewHabit] = useState("");
@@ -9,7 +11,7 @@ export default function App() {
 
   async function loadHabits() {
     setLoading(true);
-    const res = await fetch("/api/habits");
+    const res = await fetch(`${API}/api/habits`);
     const data = await res.json();
     setHabits(data);
     setLoading(false);
@@ -22,7 +24,7 @@ export default function App() {
   async function addHabit(e) {
     e.preventDefault();
     if (!newHabit.trim()) return;
-    await fetch("/api/habits", {
+    await fetch(`${API}/api/habits`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: newHabit }),
@@ -32,19 +34,19 @@ export default function App() {
   }
 
   async function toggleHabit(id) {
-    await fetch(`/api/habits/${id}/toggle`, { method: "PATCH" });
+    await fetch(`${API}/api/habits/${id}/toggle`, { method: "PATCH" });
     loadHabits();
   }
 
   async function deleteHabit(id) {
-    await fetch(`/api/habits/${id}`, { method: "DELETE" });
+    await fetch(`${API}/api/habits/${id}`, { method: "DELETE" });
     loadHabits();
   }
 
   async function getAiTip() {
     setTipLoading(true);
     setTip("");
-    const res = await fetch("/api/ai/tip", {
+    const res = await fetch(`${API}/api/ai/tip`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ habits }),
@@ -84,9 +86,9 @@ export default function App() {
         </form>
 
         {loading ? (
-          <p className="empty">Loading your habits…</p>
+          <p className="empty">Loading your habits�</p>
         ) : habits.length === 0 ? (
-          <p className="empty">No habits yet — plant your first one above.</p>
+          <p className="empty">No habits yet � plant your first one above.</p>
         ) : (
           <ul className="habit-list">
             {habits.map((h) => (
@@ -96,16 +98,16 @@ export default function App() {
                   onClick={() => toggleHabit(h._id)}
                   aria-label={h.doneToday ? "Mark as not done today" : "Mark as done today"}
                 >
-                  {h.doneToday ? "✓" : ""}
+                  {h.doneToday ? "?" : ""}
                 </button>
                 <div className="habit-info">
                   <span className="habit-name">{h.name}</span>
                   <span className="habit-streak">
-                    {h.streak > 0 ? `🔥 ${h.streak} day streak` : "Start today"}
+                    {h.streak > 0 ? `?? ${h.streak} day streak` : "Start today"}
                   </span>
                 </div>
                 <button className="delete" onClick={() => deleteHabit(h._id)} aria-label="Delete habit">
-                  ✕
+                  ?
                 </button>
               </li>
             ))}
@@ -114,7 +116,7 @@ export default function App() {
 
         <div className="ai-box">
           <button className="ai-button" onClick={getAiTip} disabled={tipLoading}>
-            {tipLoading ? "Thinking…" : "✨ Get an AI coaching tip"}
+            {tipLoading ? "Thinking�" : "? Get an AI coaching tip"}
           </button>
           {tip && <p className="ai-tip">{tip}</p>}
         </div>
