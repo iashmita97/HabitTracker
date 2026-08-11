@@ -35,21 +35,36 @@ A minimal, full-stack habit tracker that helps you build daily habits, track str
 ## 📁 Project Structure
 
 habit-tracker/
+
 ├── backend/
+
 │ ├── server.js # Express API: habit CRUD + AI tip endpoint + DB connection
+
 │ ├── package.json
+
 │ └── .env.example # template for required environment variables
+
 │
 ├── frontend/
+
 │ ├── src/
+
 │ │ ├── App.jsx # main UI: habit list, add/check/delete, AI button
+
 │ │ ├── index.css # all styling
+
 │ │ └── main.jsx # React entry point
+
 │ ├── index.html
+
 │ ├── package.json
+
 │ └── vite.config.js
+
 │
+
 ├── .gitignore
+
 └── README.md
 
 ---
